@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "loose-ends",
+  "version": "0.1.0",
+  "description": "Keep a private ledger of unfinished promises, questions, decisions, and follow-ups in Codex.",
+  "keywords": ["follow-up", "reminders", "decisions"],
+  "extensions": {
+    "com.openai": {
+      "hooks": "./hooks/hooks.json",
+      "interface": {
+        "displayName": "Loose Ends",
+        "shortDescription": "Keep track of unfinished conversations and follow-ups.",
+        "longDescription": "Track what was promised, which questions are still unanswered, and what a decision is waiting on. Loose Ends brings a loop back when its event arrives or its deadline approaches, with the original quote and a record of what changed.",
+        "category": "Productivity",
+        "defaultPrompt": ["Open my Loose Ends ledger.", "What changed since I last checked Loose Ends?"],
+        "brandColor": "#284c38",
+        "composerIcon": "./public/icon.png",
+        "logo": "./public/icon.png"
+      }
+    }
+  }
+}

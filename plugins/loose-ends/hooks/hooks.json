@@ -1,0 +1,39 @@
+{
+  "description": "Record unfinished Codex work and bring back loops whose events have arrived.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^startup$|^resume$|^fork$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"require(require('node:path').join(process.env.PLUGIN_ROOT,'lib','hook.js')).main()\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"require(require('node:path').join(process.env.PLUGIN_ROOT,'lib','hook.js')).main()\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"require(require('node:path').join(process.env.PLUGIN_ROOT,'lib','hook.js')).main()\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
